@@ -5,51 +5,88 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RAVnets</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #101814;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-header {
-  padding: 20px;
-  background: #18251e;
-  color: #38d879;
-  font-size: 28px;
-  font-weight: bold;
-}
-main {
-  max-width: 600px;
-  margin: auto;
-  padding: 20px;
-}
-.post {
-  background: #1d2b23;
-  padding: 20px;
-  border-radius: 15px;
-  margin-top: 25px;
-}
-button {
-  background: #28c76f;
-  color: #101814;
-  border: 0;
-  padding: 13px 25px;
-  border-radius: 9px;
-  font-weight: bold;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#101814;color:#f4f7f4;font-family:Arial,sans-serif}
+header{background:#18251e;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+.logo{font-size:27px;font-weight:bold;color:#38d879}
+nav{display:flex;justify-content:space-around;background:#18251e;border-bottom:1px solid #304438;position:sticky;top:65px}
+nav button{background:none;color:#b9c9be;padding:15px 8px;border:0;font-size:14px}
+nav button:focus{color:#38d879}
+main{max-width:620px;margin:auto;padding:16px}
+h2{font-size:21px}
+.composer,.post{background:#1b2a21;border:1px solid #304438;border-radius:15px;padding:17px;margin:15px 0}
+textarea{width:100%;background:#101814;color:white;border:1px solid #405448;border-radius:10px;padding:13px;font:16px Arial;resize:vertical}
+button.action{background:#28c76f;color:#102017;border:0;border-radius:9px;padding:11px 17px;font-weight:bold;margin-top:10px}
+.posthead{color:#38d879;font-weight:bold}
+.post p{line-height:1.5}
+.like{background:#253a2d;color:#38d879;border:0;border-radius:8px;padding:10px 15px}
+footer{text-align:center;color:#8da394;padding:30px;font-size:13px}
 </style>
 </head>
 <body>
-<header>RAVnets</header>
-<main>
-<h1>Добре дошъл в RAVnets!</h1>
-<p>Твоята социална мрежа.</p>
+<header><div class="logo">RAVnets</div><span>🌿</span></header>
+<nav>
+<button onclick="showHome()">⌂ Начало</button>
+<button onclick="showProfile()">👤 Профил</button>
+<button onclick="showNotifications()">🔔 Известия</button>
+</nav>
+<main id="content">
+<h2>Добре дошъл в RAVnets!</h2>
+<p>Твоята общност. Твоят глас.</p>
+<div class="composer">
+<h3>Какво мислиш?</h3>
+<textarea id="message" rows="3" placeholder="Сподели нещо с общността..."></textarea>
+<button class="action" onclick="addPost()">Публикувай</button>
+</div>
+<div id="feed">
 <div class="post">
-<h2>Първата ни публикация</h2>
-<p>Тук започва нашата общност!</p>
-<button>Харесай</button>
+<div class="posthead">🌿 RAVnets Community</div>
+<p>Добре дошли в новата ни социална мрежа! Това е началото на нещо голямо.</p>
+<button class="like" onclick="likePost(this)">♡ Харесай 0</button>
+</div>
+<div class="post">
+<div class="posthead">👤 UrumovStudio</div>
+<p>Какво бихте искали да видите в RAVnets? Споделете вашите идеи!</p>
+<button class="like" onclick="likePost(this)">♡ Харесай 0</button>
+</div>
 </div>
 </main>
+<footer>RAVnets © 2026 · Свързваме хората</footer>
+<script>
+function likePost(button){
+let count=Number(button.dataset.count||0);
+count++;
+button.dataset.count=count;
+button.textContent='♥ Харесай '+count;
+}
+function addPost(){
+const field=document.getElementById('message');
+const value=field.value.trim();
+if(!value){alert('Напиши нещо първо!');return;}
+const post=document.createElement('div');
+post.className='post';
+const author=document.createElement('div');
+author.className='posthead';
+author.textContent='👤 Ти';
+const content=document.createElement('p');
+content.textContent=value;
+const button=document.createElement('button');
+button.className='like';
+button.textContent='♡ Харесай 0';
+button.onclick=function(){likePost(button)};
+post.append(author,content,button);
+document.getElementById('feed').prepend(post);
+field.value='';
+}
+function showHome(){
+document.getElementById('content').innerHTML='<h2>Начало</h2><p>Добре дошъл обратно в RAVnets!</p><div class="post">Твоята общност те очаква.</div>';
+}
+function showProfile(){
+document.getElementById('content').innerHTML='<h2>👤 Моят профил</h2><div class="post"><h3>UrumovStudio</h3><p>Добре дошъл в моя профил в RAVnets!</p></div>';
+}
+function showNotifications(){
+document.getElementById('content').innerHTML='<h2>🔔 Известия</h2><div class="post">Все още нямаш нови известия.</div>';
+}
+</script>
 </body>
 </html>
